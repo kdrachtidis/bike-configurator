@@ -3,7 +3,7 @@ from sqlmodel import SQLModel, Field, Relationship
 from src.models.links import TypesToComponents, ComponentsToParts
 
 
-class BikeComponentInput(SQLModel):
+class BikeComponentInput(SQLModel):# Input model for creating/updating bike components
     name: str | None = "No bike component name"
 
     model_config = {
@@ -15,7 +15,7 @@ class BikeComponentInput(SQLModel):
     }
 
 
-class BikeComponent(BikeComponentInput, table=True):
+class BikeComponent(BikeComponentInput, table=True):# Database model for bike components
     id: int | None = Field(default=None, primary_key=True)
     biketypes: list["BikeType"] = Relationship(
         back_populates="bikecomponents", link_model=TypesToComponents
@@ -25,7 +25,7 @@ class BikeComponent(BikeComponentInput, table=True):
     )
 
 
-class BikeComponentOutput(BikeComponentInput):
+class BikeComponentOutput(BikeComponentInput):# Output model for bike components
     id: int
     biketypes: list
     bikeparts: list

@@ -2,7 +2,7 @@ from sqlmodel import SQLModel, Field, Relationship
 
 from src.models.links import ComponentsToParts, PartsToProducts
 
-# Bike Part Models
+
 class BikePartInput(SQLModel): # Input model for creating/updating bike parts
     name: str | None = "No bike part name"
 

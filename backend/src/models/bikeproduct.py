@@ -12,7 +12,7 @@ class BikeProductInput(SQLModel): # Input model for creating/updating bike produ
         "json_schema_extra": {
             "examples": [{
                 "name": "SHIMANO 105 KURBELGARNITUR FC-R7000 HOLLOWTECH II",
-                "source": "bike-components.de",
+                "source": "A source",
                 "price": 100.00
             }]
         }
