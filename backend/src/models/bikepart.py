@@ -9,7 +9,7 @@ class BikePartInput(SQLModel): # Input model for creating/updating bike parts
     model_config = {
         "json_schema_extra": {
             "examples": [{
-                "name": "A bike part name"
+                "name": "A bike part name, like Brake Levers"
             }]
         }
     }

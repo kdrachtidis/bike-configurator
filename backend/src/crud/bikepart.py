@@ -14,48 +14,6 @@ SessionDependency = Annotated[Session, Depends(get_session)]
 # Logs
 msg_object_type = "bike part"
 
-
-# Read all bike parts
-
-
-def read_all_bikeparts(session: SessionDependency) -> list[BikePart]:
-    statement = select(BikePart)
-    bikeparts = session.exec(statement).all()
-    log_print("read_all", obj_type=msg_object_type)
-    return list(bikeparts)
-
-
-# Read bike parts by hierarchy
-
-
-def read_bikeparts(biketype_id: int, bikecomponent_id: int, session: SessionDependency) -> list:
-    # First check if biketype exists
-    biketype = session.get(BikeType, biketype_id)  # Get bike type by ID
-    if not biketype:
-        raise HTTPException(
-            status_code=404, detail=log_exception("type", obj_id=biketype_id)
-        )
-
-    # Then check if bike component exists
-    # Get bike component by ID
-    bikecomponent = session.get(BikeComponent, bikecomponent_id)
-    if not bikecomponent:
-        raise HTTPException(
-            status_code=404, detail=log_exception("component", obj_id=bikecomponent_id)
-        )
-
-    # Verify that the bike component belongs to the specified bike type
-    if bikecomponent not in biketype.bikecomponents:  # Check relationship
-        raise HTTPException(
-            status_code=404, detail=f"Bike component {bikecomponent_id} not found in bike type {biketype_id}"
-        )
-
-    # Return bike parts for this bike component
-    log_print("read_by_hierarchy", obj_id=bikecomponent_id,
-              obj_type=msg_object_type)
-    return bikecomponent.bikeparts
-
-
 # Create a bike part by hierarchy
 
 
@@ -89,8 +47,7 @@ def create_bikepart(biketype_id: int, bikecomponent_id: int, input: BikePartInpu
     log_print("create", obj_type=msg_object_type)
     return bikepart
 
-
-# Read an bike part by hierarchy
+# Read a bike part by hierarchy
 
 
 def read_bikepart(biketype_id: int, bikecomponent_id: int, bikepart_id: int, session: SessionDependency) -> BikePart:
@@ -129,6 +86,46 @@ def read_bikepart(biketype_id: int, bikecomponent_id: int, bikepart_id: int, ses
 
     log_print("read", obj_id=bikepart_id, obj_type=msg_object_type)
     return bikepart
+
+# Read bike parts by hierarchy
+
+
+def read_bikeparts(biketype_id: int, bikecomponent_id: int, session: SessionDependency) -> list:
+    # First check if biketype exists
+    biketype = session.get(BikeType, biketype_id)  # Get bike type by ID
+    if not biketype:
+        raise HTTPException(
+            status_code=404, detail=log_exception("type", obj_id=biketype_id)
+        )
+
+    # Then check if bike component exists
+    # Get bike component by ID
+    bikecomponent = session.get(BikeComponent, bikecomponent_id)
+    if not bikecomponent:
+        raise HTTPException(
+            status_code=404, detail=log_exception("component", obj_id=bikecomponent_id)
+        )
+
+    # Verify that the bike component belongs to the specified bike type
+    if bikecomponent not in biketype.bikecomponents:  # Check relationship
+        raise HTTPException(
+            status_code=404, detail=f"Bike component {bikecomponent_id} not found in bike type {biketype_id}"
+        )
+
+    # Return bike parts for this bike component
+    log_print("read_by_hierarchy", obj_id=bikecomponent_id,
+              obj_type=msg_object_type)
+    return bikecomponent.bikeparts
+
+
+# Read all bike parts
+
+
+def read_all_bikeparts(session: SessionDependency) -> list[BikePart]:
+    statement = select(BikePart)
+    bikeparts = session.exec(statement).all()
+    log_print("read_all", obj_type=msg_object_type)
+    return list(bikeparts)
 
 # Update bike part by hierarchy
 

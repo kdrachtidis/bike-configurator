@@ -13,9 +13,7 @@ SessionDependency = Annotated[Session, Depends(get_session)]
 # Logs
 msg_object_type = "bike product"
 
-# Create
-
-
+# Create a bike product by hierarchy
 def create_bikeproduct(bikepart_id: int, input: BikeProductInput, session: SessionDependency) -> BikeProduct:
     # Get the bike part to assign the product to
     bikepart = session.get(BikePart, bikepart_id)
@@ -33,9 +31,8 @@ def create_bikeproduct(bikepart_id: int, input: BikeProductInput, session: Sessi
             status_code=404, detail=log_exception("product", obj_id=bikepart_id)
         )
 
-# Read
 
-
+# Read all bike products, optionally filtered by source
 def read_all_bikeproducts(source: str | None = None,
                           session: Session = Depends(get_session)) -> list:
     query = select(BikeProduct)
@@ -43,6 +40,8 @@ def read_all_bikeproducts(source: str | None = None,
         query = query.where(BikeProduct.source == source)
     log_print("read_all", obj_type=msg_object_type)
     return session.exec(query).all()
+
+# Read bike products for a specific bike part
 
 
 def read_bikeproducts_for_part(part_id: int, session: SessionDependency) -> list[BikeProduct]:
@@ -55,6 +54,8 @@ def read_bikeproducts_for_part(part_id: int, session: SessionDependency) -> list
     log_print("read_by_part", obj_id=part_id, obj_type=msg_object_type)
     return list(bikepart.bikeproducts)
 
+# Read a bike product by hierarchy
+
 
 def read_bikeproduct(part_id: int, product_id: int, session: SessionDependency) -> BikeProduct:
     # First check if bike part exists
@@ -63,26 +64,25 @@ def read_bikeproduct(part_id: int, product_id: int, session: SessionDependency) 
         raise HTTPException(
             status_code=404, detail=log_exception("part", obj_id=part_id)
         )
-    
+
     # Then get the bike product
     bikeproduct = session.get(BikeProduct, product_id)
     if not bikeproduct:
         raise HTTPException(
             status_code=404, detail=log_exception("product", obj_id=product_id)
         )
-    
+
     # Verify that the bike product belongs to the specified bike part
     if bikeproduct not in bikepart.bikeproducts:
         raise HTTPException(
             status_code=404, detail=f"Bike product {product_id} not found in bike part {part_id}"
         )
-    
+
     log_print("read", obj_id=product_id, obj_type=msg_object_type)
     return bikeproduct
 
-    # Update
 
-
+# Update a bike product by hierarchy
 def update_bikeproduct(part_id: int, product_id: int, new_data: BikeProductInput, session: SessionDependency) -> BikeProduct:
     # First check if bike part exists
     bikepart = session.get(BikePart, part_id)
@@ -90,20 +90,20 @@ def update_bikeproduct(part_id: int, product_id: int, new_data: BikeProductInput
         raise HTTPException(
             status_code=404, detail=log_exception("part", obj_id=part_id)
         )
-    
+
     # Then get the bike product
     bikeproduct = session.get(BikeProduct, product_id)
     if not bikeproduct:
         raise HTTPException(
             status_code=404, detail=log_exception("product", obj_id=product_id)
         )
-    
+
     # Verify that the bike product belongs to the specified bike part
     if bikeproduct not in bikepart.bikeproducts:
         raise HTTPException(
             status_code=404, detail=f"Bike product {product_id} not found in bike part {part_id}"
         )
-    
+
     # Update the bike product
     bikeproduct.name = new_data.name
     bikeproduct.source = new_data.source
@@ -113,9 +113,8 @@ def update_bikeproduct(part_id: int, product_id: int, new_data: BikeProductInput
     log_print("update", obj_id=product_id, obj_type=msg_object_type)
     return bikeproduct
 
-# Delete
 
-
+# Delete a bike product by hierarchy
 def delete_bikeproduct(part_id: int, product_id: int, session: SessionDependency) -> None:
     # First check if bike part exists
     bikepart = session.get(BikePart, part_id)
@@ -123,20 +122,20 @@ def delete_bikeproduct(part_id: int, product_id: int, session: SessionDependency
         raise HTTPException(
             status_code=404, detail=log_exception("part", obj_id=part_id)
         )
-    
+
     # Then get the bike product
     bikeproduct = session.get(BikeProduct, product_id)
     if not bikeproduct:
         raise HTTPException(
             status_code=404, detail=log_exception("product", obj_id=product_id)
         )
-    
+
     # Verify that the bike product belongs to the specified bike part
     if bikeproduct not in bikepart.bikeproducts:
         raise HTTPException(
             status_code=404, detail=f"Bike product {product_id} not found in bike part {part_id}"
         )
-    
+
     # Delete the bike product
     session.delete(bikeproduct)
     session.commit()
