@@ -1,6 +1,6 @@
 from sqlmodel import SQLModel, Field, Relationship
 
-from src.models.links import TypesToComponents
+from src.models.links import BikeTypesToAccessoryComponents, TypesToComponents
 
 
 class BikeTypeInput(SQLModel): # Input model for creating/updating bike types
@@ -19,6 +19,9 @@ class BikeType(BikeTypeInput, table=True):# Database model for bike types
     id: int | None = Field(primary_key=True, default=None)
     bikecomponents: list["BikeComponent"] = Relationship(
         back_populates="biketypes", link_model=TypesToComponents)
+    accessorycomponents: list["AccessoryComponent"] = Relationship(
+        back_populates="biketypes", link_model=BikeTypesToAccessoryComponents
+    )
 
 
 class BikeTypeOutput(BikeTypeInput):# Output model for bike types

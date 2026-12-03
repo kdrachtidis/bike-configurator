@@ -36,3 +36,12 @@ class BikeProductsMessages:
     description_read: str = "Get a specific bike product based on its ID."
     description_delete: str = "Remove a specific bike product based on its ID."
     description_update: str = "Edit a specific bike product based on its ID."
+
+@dataclass
+class AccessoryComponentsMessages:
+    tags: str = "Acessory Component"
+    description_create: str = "Create a accessory component."
+    description_read_all: str = "Get the list of all accessory components."
+    description_read: str = "Read a specific accessory component within a bike type."
+    description_delete: str = "Delete a specific accessory component within a bike type."
+    description_update: str = "Update a specific accessory component within a bike type."

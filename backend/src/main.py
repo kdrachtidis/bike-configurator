@@ -8,11 +8,11 @@ from starlette.responses import JSONResponse
 # Status codes are imported by FastAPI when needed
 
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 
-env_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..','.env'))
+env_path = Path(__file__).resolve().parents[2] / ".env"
 load_dotenv(env_path)
-print("DATABASE_URL:", os.environ.get("DATABASE_URL"))
 
 from src.utils.database import create_db_and_tables
 from src.utils import web
@@ -20,7 +20,7 @@ from src.views import biketype as biketype
 from src.views import bikecomponent as bikecomponent
 from src.views import bikepart as bikepart
 from src.views import bikeproduct as bikeproduct
-from src.views import accessory as accessory
+from src.views import accessorycomponent as accessorycomponent
 from src.views import user as auth
 from src.content.create_content import create_demo_content
 
@@ -44,7 +44,7 @@ def get_app() -> FastAPI:
     app.include_router(bikecomponent.router, prefix="/api")
     app.include_router(bikepart.router, prefix="/api")
     app.include_router(bikeproduct.router, prefix="/api")
-    app.include_router(accessory.router, prefix="/api")
+    app.include_router(accessorycomponent.router, prefix="/api")
     app.include_router(auth.router, prefix="/api")
 
     app.add_middleware(
