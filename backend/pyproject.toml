@@ -3,7 +3,7 @@ name = "bike-configurator"
 version = "0.8.0"
 description = "Configurator for building custom bikes"
 authors = [
-    {name = "Konstantinos Drachtidis",email = "kdrachtidis@outlook.com"}
+    {name = "Konstantinos Drachtidis",email = "kd-git@outlook.com"}
 ]
 license = "Apache-2.0"
 license-files = []
@@ -17,7 +17,8 @@ dependencies = [
     "sqlmodel (>=0.0.48,<0.0.49)",
     "psycopg2-binary (>=2.9.10,<3.0.0)",
     "passlib (>=1.7.4,<2.0.0)",
-    "argon2-cffi (>=25.1.0,<26.0.0)"
+    "argon2-cffi (>=25.1.0,<26.0.0)",
+    "pendulum (>=3.3.0,<4.0.0)"
 ]
 
 [project.urls]
