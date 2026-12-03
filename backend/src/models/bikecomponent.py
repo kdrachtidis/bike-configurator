@@ -2,8 +2,9 @@ from sqlmodel import SQLModel, Field, Relationship
 
 from src.models.links import TypesToComponents, ComponentsToParts
 
-
 # Input model for creating/updating bike components
+
+
 class BikeComponentInput(SQLModel):
     name: str | None = "No bike component name"
 
@@ -14,6 +15,8 @@ class BikeComponentInput(SQLModel):
             }]
         }
     }
+
+# Database model for bike components
 
 
 class BikeComponent(BikeComponentInput, table=True):  # Database model for bike components

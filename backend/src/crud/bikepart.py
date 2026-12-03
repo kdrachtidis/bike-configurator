@@ -48,7 +48,7 @@ def create_bikepart(biketype_id: int, bikecomponent_id: int, input: BikePartInpu
     return bikepart
 
 # Read a bike part by hierarchy
-
+# First check if biketype exists
 
 def read_bikepart(biketype_id: int, bikecomponent_id: int, bikepart_id: int, session: SessionDependency) -> BikePart:
     # First check if biketype exists
