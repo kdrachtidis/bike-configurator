@@ -27,3 +27,4 @@ class BikeType(BikeTypeInput, table=True):# Database model for bike types
 class BikeTypeOutput(BikeTypeInput):# Output model for bike types
     id: int
     bikecomponents: list
+    accessorycomponents: list
