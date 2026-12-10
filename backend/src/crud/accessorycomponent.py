@@ -6,7 +6,7 @@ from sqlmodel import Session
 from src.utils.database import get_session
 from src.utils.logging import log_print, log_exception
 from src.models.biketype import BikeType
-from src.models.accessorycomponent import (AccessoryComponent, AccessoryComponentInput)
+from src.models.accessorycomponent import AccessoryComponent, AccessoryComponentInput
 
 SessionDependency = Annotated[Session, Depends(get_session)]
 
@@ -14,8 +14,7 @@ SessionDependency = Annotated[Session, Depends(get_session)]
 msg_object_type = "accessory component"
 
 
-# def read_accessory_categories(session: Session) -> list[AccessoryCategory]:
-#     return list(session.exec(select(AccessoryCategory).order_by(AccessoryCategory.id)).all())
+# Create an accessory component under a bike type
 
 
 def create_accessory_component(biketype_id: int, input: AccessoryComponentInput, session: Session) -> AccessoryComponent:
@@ -32,32 +31,96 @@ def create_accessory_component(biketype_id: int, input: AccessoryComponentInput,
             status_code=404, detail=log_exception("type", obj_id=biketype_id)
         )
 
-
-# def read_accessory_types(category_id: int, session: Session) -> list[AccessoryType]:
-#     category = session.get(AccessoryCategory, category_id)
-#     if not category:
-#         raise HTTPException(
-#             status_code=404, detail=f"Accessory category {category_id} not found")
-#     return list(session.exec(
-#         select(AccessoryType)
-#         .where(AccessoryType.category_id == category_id)
-#         .order_by(AccessoryType.id)
-#     ).all())
+# Read an accessory component by ID
 
 
-# def create_accessory_type(
-#     category_id: int, input: AccessoryTypeInput, session: Session
-# ) -> AccessoryType:
-#     category = session.get(AccessoryCategory, category_id)
-#     if not category:
-#         raise HTTPException(
-#             status_code=404, detail=f"Accessory category {category_id} not found")
-#     name = input.name.strip()
-#     if not name:
-#         raise HTTPException(
-#             status_code=422, detail="Accessory type name cannot be empty")
-#     accessory_type = AccessoryType(name=name, category_id=category_id)
-#     session.add(accessory_type)
-#     session.commit()
-#     session.refresh(accessory_type)
-#     return accessory_type
+def read_accessorycomponent(accessorycomponent_id: int, session: SessionDependency) -> AccessoryComponent:
+    accessorycomponent = session.get(
+        AccessoryComponent, accessorycomponent_id)  # Get the accessory component
+    if accessorycomponent:  # If accessory component exists
+        # Log the read action
+        log_print("read", obj_id=accessorycomponent_id, obj_type=msg_object_type)
+        return accessorycomponent
+    else:
+        raise HTTPException(
+            status_code=404, detail=log_exception("component", obj_id=accessorycomponent_id))
+
+# Read an accessory component by ID under bike type's ID
+
+
+def read_accessorycomponent_by_biketype(biketype_id: int, accessorycomponent_id: int, session: SessionDependency) -> AccessoryComponent:
+    # First check if biketype exists
+    biketype = session.get(BikeType, biketype_id)  # Get the bike type
+    if not biketype:  # If bike type does not exist, raise exception
+        raise HTTPException(
+            status_code=404, detail=log_exception("type", obj_id=biketype_id)
+        )
+    # Now check if accessory component exists under this bike type
+    accessorycomponent = session.get(AccessoryComponent, accessorycomponent_id)  # Get the accessory component
+    # Verify that the accessory component belongs to the specified bike type
+    if accessorycomponent and accessorycomponent in biketype.accessorycomponents:
+        log_print("read", obj_type=msg_object_type, obj_id=accessorycomponent_id)
+        return accessorycomponent
+    else:
+        raise HTTPException(
+            status_code=404, detail=log_exception("component", obj_id=accessorycomponent_id)
+        )
+
+
+# Read all accessory components under a bike type
+
+
+def read_all_accessorycomponents_by_biketype(biketype_id: int, session: SessionDependency) -> list:
+    # First check if biketype exists
+    biketype = session.get(BikeType, biketype_id)  # Get the bike type
+    if not biketype:  # If bike type does not exist, raise exception
+        raise HTTPException(
+            status_code=404, detail=log_exception("type", obj_id=biketype_id)
+        )
+    # Return accessory components for this bike type
+    log_print("read_all", obj_type=msg_object_type, obj_id=biketype_id)
+    return biketype.accessorycomponents
+
+
+def update_accessorycomponent_by_biketype(biketype_id: int, accessorycomponent_id: int, input: AccessoryComponentInput, session: SessionDependency) -> AccessoryComponent:
+    # First check if biketype exists
+    biketype = session.get(BikeType, biketype_id)  # Get the bike type
+    if not biketype:  # If bike type does not exist, raise exception
+        raise HTTPException(
+            status_code=404, detail=log_exception("type", obj_id=biketype_id)
+        )
+    # Now check if accessory component exists under this bike type
+    accessorycomponent = session.get(AccessoryComponent, accessorycomponent_id)  # Get the accessory component
+    # Verify that the accessory component belongs to the specified bike type
+    if accessorycomponent and accessorycomponent in biketype.accessorycomponents:
+        # Update the accessory component with new input data
+        for key, value in input.model_dump(exclude_unset=True).items():
+            setattr(accessorycomponent, key, value)
+        session.commit()
+        session.refresh(accessorycomponent)
+        log_print("update", obj_type=msg_object_type, obj_id=accessorycomponent_id)
+        return accessorycomponent
+    else:
+        raise HTTPException(
+            status_code=404, detail=log_exception("component", obj_id=accessorycomponent_id)
+        )
+
+def delete_accessorycomponent_by_biketype(biketype_id: int, accessorycomponent_id: int, session: SessionDependency) -> None:
+    # First check if biketype exists
+    biketype = session.get(BikeType, biketype_id)  # Get the bike type
+    if not biketype:  # If bike type does not exist, raise exception
+        raise HTTPException(
+            status_code=404, detail=log_exception("type", obj_id=biketype_id)
+        )
+    # Now check if accessory component exists under this bike type
+    accessorycomponent = session.get(AccessoryComponent, accessorycomponent_id)  # Get the accessory component
+    # Verify that the accessory component belongs to the specified bike type
+    if accessorycomponent and accessorycomponent in biketype.accessorycomponents:
+        session.delete(accessorycomponent)
+        session.commit()
+        log_print("delete", obj_type=msg_object_type, obj_id=accessorycomponent_id)
+        return None
+    else:
+        raise HTTPException(
+            status_code=404, detail=log_exception("component", obj_id=accessorycomponent_id)
+        )

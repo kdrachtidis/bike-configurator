@@ -33,5 +33,5 @@ class AccessoryComponent(AccessoryComponentInput, table=True):
 # Output model for accessory types
 class AccessoryComponentOutput(AccessoryComponentInput):
     id: int
-    biketypes: int
+    biketypes: list
     accessoryparts: list
