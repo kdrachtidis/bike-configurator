@@ -14,7 +14,7 @@ SessionDependency = Annotated[Session, Depends(get_session)]
 # Logs
 msg_object_type = "bike part"
 
-# Create a bike part by hierarchy
+# Create a bike part for a specific bike component within a bike type
 
 
 def create_bikepart(biketype_id: int, bikecomponent_id: int, input: BikePartInput, session: SessionDependency) -> BikePart:
@@ -26,7 +26,6 @@ def create_bikepart(biketype_id: int, bikecomponent_id: int, input: BikePartInpu
         )
 
     # Then check if bike component exists
-    # Get bike component by ID
     bikecomponent = session.get(BikeComponent, bikecomponent_id)
     if not bikecomponent:
         raise HTTPException(
@@ -47,8 +46,8 @@ def create_bikepart(biketype_id: int, bikecomponent_id: int, input: BikePartInpu
     log_print("create", obj_type=msg_object_type)
     return bikepart
 
-# Read a bike part by hierarchy
-# First check if biketype exists
+# Read a bike part for a specific bike component within a bike type
+
 
 def read_bikepart(biketype_id: int, bikecomponent_id: int, bikepart_id: int, session: SessionDependency) -> BikePart:
     # First check if biketype exists
@@ -87,7 +86,7 @@ def read_bikepart(biketype_id: int, bikecomponent_id: int, bikepart_id: int, ses
     log_print("read", obj_id=bikepart_id, obj_type=msg_object_type)
     return bikepart
 
-# Read bike parts by hierarchy
+# Read all bike parts for a specific bike component within a bike type
 
 
 def read_bikeparts(biketype_id: int, bikecomponent_id: int, session: SessionDependency) -> list:
@@ -127,7 +126,7 @@ def read_all_bikeparts(session: SessionDependency) -> list[BikePart]:
     log_print("read_all", obj_type=msg_object_type)
     return list(bikeparts)
 
-# Update bike part by hierarchy
+# Update bike part for a specific bike component within a bike type
 
 
 def update_bikepart(biketype_id: int, bikecomponent_id: int, bikepart_id: int, input: BikePartInput, session: SessionDependency) -> BikePart:
@@ -171,7 +170,7 @@ def update_bikepart(biketype_id: int, bikecomponent_id: int, bikepart_id: int, i
     log_print("update", obj_id=bikepart_id, obj_type=msg_object_type)
     return bikepart
 
-# Delete bike part by hierarchy
+# Delete bike part for a specific bike component within a bike type
 
 
 def delete_bikepart(biketype_id: int, bikecomponent_id: int, bikepart_id: int, session: SessionDependency) -> None:
