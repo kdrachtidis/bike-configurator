@@ -21,6 +21,7 @@ from src.views import bikecomponent as bikecomponent
 from src.views import bikepart as bikepart
 from src.views import bikeproduct as bikeproduct
 from src.views import accessorycomponent as accessorycomponent
+from src.views import accessorypart as accessorypart
 from src.views import user as auth
 from src.content.create_content import create_demo_content
 
@@ -45,6 +46,7 @@ def get_app() -> FastAPI:
     app.include_router(bikepart.router, prefix="/api")
     app.include_router(bikeproduct.router, prefix="/api")
     app.include_router(accessorycomponent.router, prefix="/api")
+    app.include_router(accessorypart.router, prefix="/api")
     app.include_router(auth.router, prefix="/api")
 
     app.add_middleware(

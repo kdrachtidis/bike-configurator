@@ -45,3 +45,13 @@ class AccessoryComponentsMessages:
     description_read: str = "Read a specific accessory component within a bike type."
     description_delete: str = "Delete a specific accessory component within a bike type."
     description_update: str = "Update a specific accessory component within a bike type."
+
+@dataclass
+class AccessoryPartsMessages:
+    tags: str = "Accessory Parts"
+    description_create: str = "Create a new accessory part within the hierarchy"
+    description_read_all: str = "Get the list of all accessory parts."
+    description_read: str = "Get a specific accessory part based on its ID."
+    description_get_component_id: str = "Read a specific accessory part within the hierarchy"
+    description_delete: str = "Delete a specific accessory part within the hierarchy."
+    description_update: str = "Update a specific accessory part within the hierarchy."
