@@ -2,8 +2,10 @@ from sqlmodel import SQLModel, Field, Relationship
 
 from src.models.links import AccessoryTypesToProducts, PartsToProducts
 
+# Input model for creating/updating bike products
 
-class BikeProductInput(SQLModel): # Input model for creating/updating bike products
+
+class BikeProductInput(SQLModel):  # Input model for creating/updating bike products
     name: str | None = "No bike product name"
     source: str | None = "Unknown"
     price: float | None = 0.00
@@ -18,8 +20,10 @@ class BikeProductInput(SQLModel): # Input model for creating/updating bike produ
         }
     }
 
+# Database model for bike products
 
-class BikeProduct(BikeProductInput, table=True): # Database model for bike products
+
+class BikeProduct(BikeProductInput, table=True):  # Database model for bike products
     id: int | None = Field(default=None, primary_key=True)
     bikeparts: list["BikePart"] = Relationship(
         back_populates="bikeproducts", link_model=PartsToProducts
@@ -28,7 +32,9 @@ class BikeProduct(BikeProductInput, table=True): # Database model for bike produ
         back_populates="bikeproducts", link_model=AccessoryTypesToProducts
     )
 
+# Output model for bike products
 
-class BikeProductOutput(BikeProductInput): # Output model for bike products
+
+class BikeProductOutput(BikeProductInput):  # Output model for bike products
     id: int
     bikeparts: list

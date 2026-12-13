@@ -30,6 +30,7 @@ class BikeComponent(BikeComponentInput, table=True):  # Database model for bike 
 
 
 # Output model for bike components
+
 class BikeComponentOutput(BikeComponentInput):
     id: int
     biketypes: list

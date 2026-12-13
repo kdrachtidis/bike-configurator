@@ -2,6 +2,7 @@ from sqlmodel import Field, Relationship, SQLModel
 
 from src.models.links import BikeTypesToAccessoryComponents, AccessoryComponentsToAccessoryParts
 
+
 # Input model for creating/updating accessory components
 
 
@@ -30,7 +31,8 @@ class AccessoryComponent(AccessoryComponentInput, table=True):
     )
 
 
-# Output model for accessory types
+# Output model for accessory components
+
 class AccessoryComponentOutput(AccessoryComponentInput):
     id: int
     biketypes: list
