@@ -1,6 +1,6 @@
 from sqlmodel import SQLModel, Field, Relationship
 
-from src.models.links import TypesToComponents, ComponentsToParts
+from src.models.bikelinks import TypesToComponents, ComponentsToParts
 
 # Input model for creating/updating bike components
 

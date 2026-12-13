@@ -1,6 +1,6 @@
 from sqlmodel import Field, Relationship, SQLModel
 
-from src.models.links import AccessoryComponentsToAccessoryParts, AccessoryPartsToAccessoryProducts
+from src.models.accessorylinks import AccessoryComponentsToAccessoryParts, AccessoryPartsToAccessoryProducts
 
 
 # Input model for creating/updating accessory categories

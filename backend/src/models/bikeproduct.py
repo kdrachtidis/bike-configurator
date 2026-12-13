@@ -1,6 +1,6 @@
 from sqlmodel import SQLModel, Field, Relationship
 
-from src.models.links import AccessoryTypesToProducts, PartsToProducts
+from src.models.bikelinks import PartsToProducts
 
 # Input model for creating/updating bike products
 
@@ -13,7 +13,7 @@ class BikeProductInput(SQLModel):  # Input model for creating/updating bike prod
     model_config = {
         "json_schema_extra": {
             "examples": [{
-                "name": "SHIMANO 105 KURBELGARNITUR FC-R7000 HOLLOWTECH II",
+                "name": "A bike product name",
                 "source": "A source",
                 "price": 100.00
             }]
@@ -27,9 +27,6 @@ class BikeProduct(BikeProductInput, table=True):  # Database model for bike prod
     id: int | None = Field(default=None, primary_key=True)
     bikeparts: list["BikePart"] = Relationship(
         back_populates="bikeproducts", link_model=PartsToProducts
-    )
-    accessory_types: list["AccessoryType"] = Relationship(
-        back_populates="bikeproducts", link_model=AccessoryTypesToProducts
     )
 
 # Output model for bike products
