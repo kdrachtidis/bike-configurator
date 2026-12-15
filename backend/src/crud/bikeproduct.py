@@ -5,6 +5,7 @@ from sqlmodel import Session, select
 
 from src.utils.database import get_session
 from src.utils.logging import log_print, log_exception
+
 from src.models.bikepart import BikePart
 from src.models.bikeproduct import BikeProduct, BikeProductInput
 
@@ -13,7 +14,9 @@ SessionDependency = Annotated[Session, Depends(get_session)]
 # Logs
 msg_object_type = "bike product"
 
-# Create a bike product by hierarchy
+# Create a bike product linked to a bike part
+
+
 def create_bikeproduct(bikepart_id: int, input: BikeProductInput, session: SessionDependency) -> BikeProduct:
     # Get the bike part to assign the product to
     bikepart = session.get(BikePart, bikepart_id)
@@ -33,8 +36,8 @@ def create_bikeproduct(bikepart_id: int, input: BikeProductInput, session: Sessi
 
 
 # Read all bike products, optionally filtered by source
-def read_all_bikeproducts(source: str | None = None,
-                          session: Session = Depends(get_session)) -> list:
+
+def read_all_bikeproducts(source: str | None = None, session: Session = Depends(get_session)) -> list:
     query = select(BikeProduct)
     if source:
         query = query.where(BikeProduct.source == source)
@@ -54,7 +57,7 @@ def read_bikeproducts_for_part(part_id: int, session: SessionDependency) -> list
     log_print("read_by_part", obj_id=part_id, obj_type=msg_object_type)
     return list(bikepart.bikeproducts)
 
-# Read a bike product by hierarchy
+# Read a bike product linked to a specific bike part
 
 
 def read_bikeproduct(part_id: int, product_id: int, session: SessionDependency) -> BikeProduct:
@@ -82,7 +85,9 @@ def read_bikeproduct(part_id: int, product_id: int, session: SessionDependency) 
     return bikeproduct
 
 
-# Update a bike product by hierarchy
+# Update a bike product linked to a specific bike part
+
+
 def update_bikeproduct(part_id: int, product_id: int, new_data: BikeProductInput, session: SessionDependency) -> BikeProduct:
     # First check if bike part exists
     bikepart = session.get(BikePart, part_id)
@@ -105,16 +110,23 @@ def update_bikeproduct(part_id: int, product_id: int, new_data: BikeProductInput
         )
 
     # Update the bike product
-    bikeproduct.name = new_data.name
-    bikeproduct.source = new_data.source
-    bikeproduct.price = new_data.price
+    bikeproduct_data = new_data.model_dump(exclude_unset=True)
+    for key, value in bikeproduct_data.items():
+        setattr(bikeproduct, key, value)
+
+    # bikeproduct.name = new_data.name
+    # bikeproduct.source = new_data.source
+    # bikeproduct.price = new_data.price
+
+    session.add(bikeproduct)
     session.commit()
     session.refresh(bikeproduct)
+
     log_print("update", obj_id=product_id, obj_type=msg_object_type)
     return bikeproduct
 
 
-# Delete a bike product by hierarchy
+# Delete a bike product linked to a specific bike part
 def delete_bikeproduct(part_id: int, product_id: int, session: SessionDependency) -> None:
     # First check if bike part exists
     bikepart = session.get(BikePart, part_id)

@@ -55,3 +55,12 @@ class AccessoryPartsMessages:
     description_get_component_id: str = "Read a specific accessory part within the hierarchy"
     description_delete: str = "Delete a specific accessory part within the hierarchy."
     description_update: str = "Update a specific accessory part within the hierarchy."
+
+@dataclass
+class AccessoryProductsMessages:
+    tags: str = "Accessory Products"
+    description_create: str = "Add an accessory product."
+    description_read_all: str = "Get the list of all accessory products."
+    description_read: str = "Get a specific accessory product based on its ID."
+    description_delete: str = "Remove a specific accessory product based on its ID."
+    description_update: str = "Edit a specific accessory product based on its ID."

@@ -16,13 +16,16 @@ load_dotenv(env_path)
 
 from src.utils.database import create_db_and_tables
 from src.utils import web
+
 from src.views import biketype as biketype
 from src.views import bikecomponent as bikecomponent
 from src.views import bikepart as bikepart
 from src.views import bikeproduct as bikeproduct
 from src.views import accessorycomponent as accessorycomponent
 from src.views import accessorypart as accessorypart
+from src.views import accessoryproduct as accessoryproduct
 from src.views import user as auth
+
 from src.content.create_content import create_demo_content
 
 origins = [
@@ -47,6 +50,7 @@ def get_app() -> FastAPI:
     app.include_router(bikeproduct.router, prefix="/api")
     app.include_router(accessorycomponent.router, prefix="/api")
     app.include_router(accessorypart.router, prefix="/api")
+    app.include_router(accessoryproduct.router, prefix="/api")
     app.include_router(auth.router, prefix="/api")
 
     app.add_middleware(

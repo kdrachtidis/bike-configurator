@@ -14,6 +14,13 @@ router = APIRouter()
 SessionDependency = Annotated[Session, Depends(get_session)]
 swagger_desc = BikeProductsMessages()
 
+# Create a bike product assigned to a bike part
+
+
+@router.post("/bikeparts/{part_id}/bikeproducts/", response_model=BikeProduct, tags=[swagger_desc.tags], description=swagger_desc.description_create, status_code=status.HTTP_201_CREATED)
+def post_bike_product(part_id: int, input: BikeProductInput, session: SessionDependency, user: User = Depends(get_current_user)) -> BikeProduct:
+    return create_bikeproduct(bikepart_id=part_id, input=input, session=session)
+
 
 # Read all bike products
 
@@ -22,17 +29,12 @@ swagger_desc = BikeProductsMessages()
 def get_bike_products(source: str | None = None, session: Session = Depends(get_session)) -> list:
     return read_all_bikeproducts(source=source, session=session)
 
-# Create a bike product assigned to a bike part
+# Read bike products for a specific bike part
 
 
 @router.get("/bikeparts/{part_id}/bikeproducts/", response_model=list[BikeProductOutput], tags=[swagger_desc.tags], description=swagger_desc.description_read_all, status_code=status.HTTP_200_OK)
 def get_bike_products_for_part(part_id: int, session: SessionDependency) -> list[BikeProduct]:
     return read_bikeproducts_for_part(part_id=part_id, session=session)
-
-
-@router.post("/bikeparts/{part_id}/bikeproducts/", response_model=BikeProduct, tags=[swagger_desc.tags], description=swagger_desc.description_create, status_code=status.HTTP_201_CREATED)
-def post_bike_product(part_id: int, input: BikeProductInput, session: SessionDependency, user: User = Depends(get_current_user)) -> BikeProduct:
-    return create_bikeproduct(bikepart_id=part_id, input=input, session=session)
 
 # Read a bike product
 
