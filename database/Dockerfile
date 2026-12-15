@@ -1,4 +1,4 @@
-FROM postgres:latest
+FROM docker.io/library/postgres:latest
 
 ENV POSTGRES_PASSWORD=postgres
 ENV POSTGRES_USER=postgres
