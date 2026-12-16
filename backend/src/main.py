@@ -26,7 +26,7 @@ from src.views import accessorypart as accessorypart
 from src.views import accessoryproduct as accessoryproduct
 from src.views import user as auth
 
-from src.content.create_content import create_demo_content
+from src.content.create_content import create_initial_content
 
 origins = [
     "http://localhost:8000",
@@ -37,7 +37,7 @@ origins = [
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     create_db_and_tables()
-    create_demo_content()
+    create_initial_content()
     yield
 
 

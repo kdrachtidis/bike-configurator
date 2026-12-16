@@ -21,7 +21,7 @@ from src.content.fetch_content import load_bike_types
 engine = create_engine(DATABASE_URL, echo=True)
 
 
-def create_demo_content():
+def create_initial_content():
     session = Session(engine)
     session_data = load_bike_types()
     session.add_all(session_data)
@@ -35,6 +35,6 @@ if __name__ == "__main__":
     SQLModel.metadata.create_all(engine)
 
     print("--------")
-    print("Creating demo content...")
+    print("Creating initial content...")
     
-    create_demo_content()
+    create_initial_content()
