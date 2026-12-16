@@ -36,5 +36,3 @@ RUN chmod +x /home/$USERNAME/startup.sh
 
 # Applying the CMD instruction to run the startup script
 CMD /home/$USERNAME/startup.sh
-
-# CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
