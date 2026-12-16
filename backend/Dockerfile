@@ -1,4 +1,4 @@
-FROM python:3.13.7
+FROM docker.io/library/python:3.13.7
 
 # declare build-time arguments (with defaults)
 ARG USERNAME=appuser
@@ -37,5 +37,4 @@ RUN chmod +x /home/$USERNAME/startup.sh
 # Applying the CMD instruction to run the startup script
 CMD /home/$USERNAME/startup.sh
 
-# RUN python demo/create_content.py
 # CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
