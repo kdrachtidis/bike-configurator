@@ -1,21 +1,26 @@
 <!doctype html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Bike Configurator</title>
+    <title>Bike part search results</title>
 </head>
-
 <body>
-    <p>We found the following matching bike parts:</p>
-    <ul>
-        {% for part in parts %}
-        <li>
-            {{part}}
-        </li>
-        {% endfor %}
-    </ul>
-</body>
+    <main>
+        <h1>Bike part search results</h1>
+        <p>Results for <strong>{{ query }}</strong>:</p>
 
+        {% if parts %}
+        <ul>
+            {% for part in parts %}
+            <li>{{ part.name }}</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No bike parts found.</p>
+        {% endif %}
+
+        <a href="/">Search again</a>
+    </main>
+</body>
 </html>

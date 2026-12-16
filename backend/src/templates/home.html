@@ -1,40 +1,87 @@
 <!doctype html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Bike Configurator</title>
 </head>
-
 <body>
-    <h1>Bike Configurator</h1>
-    <button id="click">Validate</button>
-    <p>
-    <div id="output"></div>
-    </p>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script>
-        $(document).ready(function () {
-            $('#click').click(function () {
-                $.get("http://localhost:8000/api/bikeparts/").done(function (data) {
-                    $('#output').text(`Succesfully received ${data.length} bike parts`);
-                }).fail(function () {
-                    $('#output').text("Failed!");
-                });
-            });
-        })
-    </script>
-    <form action="search" method="post">
-        <table>
-            <tr>
-                <td><label for="source">Source:</label></td>
-                <td><input type="text" name="source" placeholder="bike24.de">
-                </td>
-            </tr>
-        </table>
-        <button type="submit">Search</button>
-    </form>
-</body>
+    <header>
+        <h1>Bike Configurator API</h1>
+        <p>Browse bike and accessory data, or explore the full API in the
+            <a href="/docs">interactive API documentation</a>.</p>
+    </header>
 
+    <main>
+        <section aria-labelledby="bike-routes">
+            <h2 id="bike-routes">Bike routes</h2>
+            <ul>
+                <li>Types: <code>GET, POST /api/biketypes/</code>;
+                    <code>GET, PUT, DELETE /api/biketypes/{type_id}</code></li>
+                <li>Components: <code>GET /api/bikecomponents/{component_id}</code>;
+                    type-scoped routes at
+                    <code>/api/biketypes/{type_id}/bikecomponents</code></li>
+                <li>Parts: <code>GET /api/bikeparts</code>;
+                    type- and component-scoped routes at
+                    <code>/api/biketypes/{type_id}/bikecomponents/{component_id}/bikeparts</code></li>
+                <li>Products: <code>GET /api/bikeproducts/</code>;
+                    part-scoped routes at <code>/api/bikeparts/{part_id}/bikeproducts/</code></li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="accessory-routes">
+            <h2 id="accessory-routes">Accessory routes</h2>
+            <ul>
+                <li>Components: type-scoped at
+                    <code>/api/biketypes/{type_id}/accessorycomponents</code></li>
+                <li>Parts: <code>GET /api/accessoryparts</code>;
+                    component-scoped at
+                    <code>/api/biketypes/{type_id}/accessorycomponents/{component_id}/accessoryparts</code></li>
+                <li>Products: <code>GET /api/accessoryproducts/</code>;
+                    part-scoped at
+                    <code>/api/accessoryparts/{part_id}/accessoryproducts/</code></li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="auth-routes">
+            <h2 id="auth-routes">Authentication</h2>
+            <p>Request a bearer token with <code>POST /api/auth/token</code>.
+                See <a href="/docs">the API documentation</a> for request details.</p>
+        </section>
+
+        <section aria-labelledby="search-bike-parts">
+            <h2 id="search-bike-parts">Search bike parts</h2>
+            <form action="/search" method="post">
+                <label for="part-name">Part name:</label>
+                <input id="part-name" type="text" name="part_name" placeholder="Brake levers" required>
+                <button type="submit">Search</button>
+            </form>
+        </section>
+
+        <section aria-labelledby="api-check">
+            <h2 id="api-check">API check</h2>
+            <button id="check-api" type="button">Check bike parts API</button>
+            <p id="output" role="status" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById("check-api").addEventListener("click", async () => {
+            const output = document.getElementById("output");
+            output.textContent = "Checking...";
+
+            try {
+                const response = await fetch("/api/bikeparts");
+                if (!response.ok) {
+                    throw new Error(`Request failed with status ${response.status}`);
+                }
+
+                const parts = await response.json();
+                output.textContent = `Successfully retrieved ${parts.length} bike parts.`;
+            } catch (error) {
+                output.textContent = `Bike parts API check failed: ${error.message}`;
+            }
+        });
+    </script>
+</body>
 </html>

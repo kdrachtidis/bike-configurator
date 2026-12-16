@@ -126,6 +126,7 @@ def read_all_bikeparts(session: SessionDependency) -> list[BikePart]:
     log_print("read_all", obj_type=msg_object_type)
     return list(bikeparts)
 
+
 # Update bike part for a specific bike component within a bike type
 
 
@@ -211,3 +212,12 @@ def delete_bikepart(biketype_id: int, bikecomponent_id: int, bikepart_id: int, s
     session.delete(bikepart)
     session.commit()
     log_print("delete", obj_id=bikepart_id, obj_type=msg_object_type)
+
+
+# Search bike parts by name (case-insensitive)
+
+def search_bikeparts_by_name(name: str, session: SessionDependency) -> list[BikePart]:
+    statement = select(BikePart).where(BikePart.name.ilike(f"%{name}%"))
+    bikeparts = session.exec(statement).all()
+    log_print("search", obj_type=msg_object_type)
+    return list(bikeparts)

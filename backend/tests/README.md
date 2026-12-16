@@ -17,8 +17,9 @@ test module:
 - `test_accessoryproduct.py` - accessory product hierarchy and CRUD operations
 - `test_accessorycomponent_output.py` - accessory component output serialization
 - `test_fetch_content.py` - loading bike content from JSON assets
+- `test_web.py` - rendering the home page and searching bike parts
 
-The suite currently contains 60 tests.
+The suite currently contains 64 tests.
 
 ## Prerequisites
 
