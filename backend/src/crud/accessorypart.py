@@ -1,7 +1,6 @@
 from typing import Annotated
 
 from fastapi import Depends, HTTPException
-from requests import session
 from sqlmodel import Session, select
 
 from src.utils.database import get_session
