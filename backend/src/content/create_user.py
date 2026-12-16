@@ -1,10 +1,12 @@
 import os
 import sys
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from pathlib import Path
 
 from dotenv import load_dotenv
-env_path = os.path.join(os.path.dirname(__file__), '..','..', '.env')
-load_dotenv(env_path)
+
+backend_dir = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(backend_dir))
+load_dotenv(backend_dir.parent / ".env")
 
 DATABASE_URL = os.environ.get("DATABASE_URL")
 if not DATABASE_URL:
